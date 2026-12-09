@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215149-0EAB-BrentiSentinelliWachsPolytopeSimplicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $m$, let $P_m\\subseteq\\mathbb{R}^{2m}$ be the convex hull of the windows $(\\sigma(1),\\ldots,\\sigma(2m))$ of all permutations $\\sigma$ of $\\{1,\\ldots,2m\\}$ satisfying\n$$\n|\\sigma^{-1}(2j-1)-\\sigma^{-1}(2j)|=1\\qquad(1\\le j\\le m).\n$$\nThe conjecture asserts that $P_m$ is simple for every $m\\ge 1$. Equivalently, each vertex of $P_m$ lies in exactly $\\dim(\\operatorname{aff} P_m)$ edges.",
+          "title": "Brenti–Sentinelli Conjecture 6.3 on simplicity of even ordinary Wachs polytopes",
+          "value": "The conjecture links the adjacency condition on permutation values to the local geometry of the convex hull through its vertex degrees."
+        },
+        "zh": {
+          "statement": "对每个正整数 $m$，取 $\\{1,\\ldots,2m\\}$ 上满足下式的所有排列 $\\sigma$，并令 $P_m\\subseteq\\mathbb{R}^{2m}$ 为其窗口向量 $(\\sigma(1),\\ldots,\\sigma(2m))$ 的凸包。\n$$\n|\\sigma^{-1}(2j-1)-\\sigma^{-1}(2j)|=1\\qquad(1\\le j\\le m).\n$$\n猜想断言，对每个 $m\\ge 1$，$P_m$ 都是简单多胞体。等价地，$P_m$ 的每个顶点恰好位于 $\\dim(\\operatorname{aff} P_m)$ 条边上。",
+          "title": "Brenti–Sentinelli 猜想 6.3（偶数阶普通 Wachs 多胞体的简单性）",
+          "value": "该猜想以凸包的顶点度数联系排列值的相邻条件与凸包的局部几何。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Francesco Brenti",
+          "Paolo Sentinelli"
+        ],
+        "locator": "§6, p. 36, Conjecture 6.3. The Wachs permutation condition is given in §2, pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Brenti and Sentinelli posed the conjecture in 2022 and reported verifying it for $m\\le 5$. The TrureTuring dossier records Loning’s later all-orders proof (issue #37053), which identifies the ordinary hull with a product of a permutohedron and a cube. The dossier also records a Lean replay for the original window hull.",
+        "revision": "cfb5531031842819af7e935c2e50703e482dc6f6",
+        "sha256": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171"
+      },
+      "state": "preparing",
+      "target_digest": "a993bde388d361fcac3387bad8b6abd4f9ad4e49ed287446a1262b9ca231f4ab"
+    }
+  }
 }
