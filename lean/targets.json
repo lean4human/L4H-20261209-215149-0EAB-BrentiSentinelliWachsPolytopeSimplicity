@@ -24,6 +24,30 @@
           "value": "该猜想以凸包的顶点度数联系排列值的相邻条件与凸包的局部几何。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper starts at m = 1, where [2] is a single pair and the two windows generate a segment. The positive premise excludes m = 0.",
+        "correspondence": {
+          "conclusion": "At every extreme point of the window hull, the cardinality of the one-dimensional faces containing it equals the dimension of the affine span of the hull.",
+          "correspondence": "Fin indices shift by one to the paper’s labels, and the shift cancels in inverse-position differences. Integer absolute difference one enforces adjacency, and shifting the window values by one gives the paper’s real generators.",
+          "definitions": "Section 2, pages 2 and 4–5, supplies the positive integers, the symmetric group, the pairing involution and the Wachs inverse-position condition. The manuscript expands simplicity into the standard vertex-degree condition.",
+          "hypotheses": "The size is 2m for an arbitrary positive integer m. The generators are exactly the ordinary permutations satisfying the paired consecutive-value inverse-position test.",
+          "reviewer": "site-review-nkf9J8ZbhbVNd9dy7WwUdCr6RMX24n8H7ToRT0fmtZA",
+          "scope": "This is the affirmative proposition in Conjecture 6.3 for every positive m. The paper’s finite verification through m = 5 is background. The signed hull, odd sizes and induced orders belong to other statements.",
+          "source_statement": "ArXiv:2212.04932v1, §6, page 36, Conjecture 6.3 asserts that the ordinary Wachs window hull c(W(S_{2m})) is simple for every positive integer m."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its definitions use permutations, integer absolute value, real convex hull and extreme points, convex extreme faces, affine direction finrank, and extended natural cardinality.",
+        "domains": "The parameter ranges over positive naturals, the generator labels range over the ordinary symmetric group on 2m letters, and the hull lies in the real functions on Fin (2 * m).",
+        "evidence": {
+          "audit_sha256": "00d38cb00c2394ca5069383cb94274ed1dc34b1fa711f52295a939b8659b52b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c87e44237fde5cfe89943e9c1bdfee08d2bb5cc08ebb4fb7ec5247c131abbd0"
+        },
+        "nonvacuity": "The identity window satisfies the pairing test in every included size. The generating set is finite and nonempty, so its convex hull is a polytope with vertices.",
+        "preparer": "site-publication-cfb5531031842819af7e935c2e50703e482dc6f6",
+        "reviewer": "site-review-nkf9J8ZbhbVNd9dy7WwUdCr6RMX24n8H7ToRT0fmtZA",
+        "source_sha256": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171",
+        "target_digest": "a993bde388d361fcac3387bad8b6abd4f9ad4e49ed287446a1262b9ca231f4ab"
+      },
       "source": {
         "authors": [
           "Francesco Brenti",
@@ -35,7 +59,7 @@
         "revision": "cfb5531031842819af7e935c2e50703e482dc6f6",
         "sha256": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a993bde388d361fcac3387bad8b6abd4f9ad4e49ed287446a1262b9ca231f4ab"
     }
   }
