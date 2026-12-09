@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $m$, let $P_m\\subseteq\\mathbb{R}^{2m}$",
+      "id": "positive-orders",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    let P := BrentiSentinelliWachs.hull m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|\\sigma^{-1}(2j-1)-\\sigma^{-1}(2j)|=1\\qquad(1\\le j\\le m).\n$$",
+      "id": "ordinary-wachs-pairs",
+      "lean_fragment": "def BrentiSentinelliWachs.IsWachs {m : ℕ} (σ : Equiv.Perm (Fin (2 * m))) : Prop :=\n  ∀ j : Fin m,\n    let a : Fin (2 * m) := ⟨2 * j.val, by\n      have hj := j.isLt\n      omega⟩\n    let b : Fin (2 * m) := ⟨2 * j.val + 1, by\n      have hj := j.isLt\n      omega⟩\n    |((σ.symm a).val : ℤ) - ((σ.symm b).val : ℤ)| = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $m$, let $P_m\\subseteq\\mathbb{R}^{2m}$ be the convex hull of the windows $(\\sigma(1),\\ldots,\\sigma(2m))$ of all permutations $\\sigma$ of $\\{1,\\ldots,2m\\}$ satisfying",
+      "id": "window-convex-hull",
+      "lean_fragment": "noncomputable def BrentiSentinelliWachs.hull (m : ℕ) : Set (Fin (2 * m) → ℝ) :=\n  convexHull ℝ {x | ∃ σ : Equiv.Perm (Fin (2 * m)),\n    BrentiSentinelliWachs.IsWachs (m := m) σ ∧ x = (fun i => ((σ i).val : ℝ) + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex is an extreme point of $P_m$. An edge is a one-dimensional face of $P_m$, and the dimension is that of the affine span in $\\mathbb{R}^{2m}$.",
+      "id": "vertices-and-edges",
+      "lean_fragment": "def BrentiSentinelliWachs.incidentEdges {m : ℕ} (P : Set (Fin (2 * m) → ℝ))\n    (v : Fin (2 * m) → ℝ) : Set (Set (Fin (2 * m) → ℝ)) :=\n  {F | Convex ℝ F ∧ IsExtreme ℝ P F ∧ Module.finrank ℝ (affineSpan ℝ F).direction = 1 ∧ v ∈ F}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that $P_m$ is simple for every $m\\ge 1$. Equivalently, each vertex of $P_m$ lies in exactly $\\dim(\\operatorname{aff} P_m)$ edges.",
+      "id": "simplicity",
+      "lean_fragment": "  ∀ m : ℕ, 0 < m →\n    let P := BrentiSentinelliWachs.hull m\n    ∀ v ∈ Set.extremePoints ℝ P,\n      (BrentiSentinelliWachs.incidentEdges (m := m) P v).encard =\n        (Module.finrank ℝ (affineSpan ℝ P).direction : ℕ∞)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfb5531031842819af7e935c2e50703e482dc6f6",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the ordinary Wachs windows in even size and expresses simplicity by equality of vertex degree and intrinsic dimension in every positive size.",
+      "credit": "Francesco Brenti and Paolo Sentinelli posed Conjecture 6.3 in arXiv:2212.04932v1 and reported verification through m = 5. TrureTuring records Loning’s later all-orders proof in issue #37053.",
+      "motivation": "The conjecture relates adjacency of paired values in Wachs permutations to the local geometry of their window hull.",
+      "statement": "For each positive integer $m$, let $P_m\\subseteq\\mathbb{R}^{2m}$ be the convex hull of the windows $(\\sigma(1),\\ldots,\\sigma(2m))$ of all permutations $\\sigma$ of $\\{1,\\ldots,2m\\}$ satisfying\n$$\n|\\sigma^{-1}(2j-1)-\\sigma^{-1}(2j)|=1\\qquad(1\\le j\\le m).\n$$\nThe conjecture asserts that $P_m$ is simple for every $m\\ge 1$. Equivalently, each vertex of $P_m$ lies in exactly $\\dim(\\operatorname{aff} P_m)$ edges.",
+      "title": "Brenti–Sentinelli Conjecture 6.3 on simplicity of even ordinary Wachs polytopes"
+    },
+    "zh": {
+      "contribution": "冻结目标固定了偶数阶普通 Wachs 排列的窗口向量，并用每个顶点的接边数等于仿射包维数来表达简单性。",
+      "credit": "Francesco Brenti 与 Paolo Sentinelli 在 arXiv:2212.04932v1 提出猜想 6.3，并报告验证到 m = 5。TrureTuring 在 issue #37053 留有 Loning 的后续全阶证明记录。",
+      "motivation": "猜想通过凸包顶点的接边数，将 Wachs 排列的配对值相邻条件与凸包的局部几何联系起来。",
+      "statement": "对每个正整数 $m$，取 $\\{1,\\ldots,2m\\}$ 上满足下式的所有排列 $\\sigma$，并令 $P_m\\subseteq\\mathbb{R}^{2m}$ 为其窗口向量 $(\\sigma(1),\\ldots,\\sigma(2m))$ 的凸包。\n$$\n|\\sigma^{-1}(2j-1)-\\sigma^{-1}(2j)|=1\\qquad(1\\le j\\le m).\n$$\n猜想断言，对每个 $m\\ge 1$，$P_m$ 都是简单多胞体。等价地，$P_m$ 的每个顶点恰好位于 $\\dim(\\operatorname{aff} P_m)$ 条边上。",
+      "title": "Brenti–Sentinelli 猜想 6.3（偶数阶普通 Wachs 多胞体的简单性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215149-0EAB-BrentiSentinelliWachsPolytopeSimplicity",
+  "review_scope": {
+    "boundary_cases": "The paper starts at m = 1, where [2] is a single pair and the two windows generate a segment. The positive premise excludes m = 0.",
+    "correspondence": {
+      "conclusion": "At every extreme point of the window hull, the cardinality of the one-dimensional faces containing it equals the dimension of the affine span of the hull.",
+      "correspondence": "Fin indices shift by one to the paper’s labels, and the shift cancels in inverse-position differences. Integer absolute difference one enforces adjacency, and shifting the window values by one gives the paper’s real generators.",
+      "definitions": "Section 2, pages 2 and 4–5, supplies the positive integers, the symmetric group, the pairing involution and the Wachs inverse-position condition. The manuscript expands simplicity into the standard vertex-degree condition.",
+      "hypotheses": "The size is 2m for an arbitrary positive integer m. The generators are exactly the ordinary permutations satisfying the paired consecutive-value inverse-position test.",
+      "reviewer": "site-review-nkf9J8ZbhbVNd9dy7WwUdCr6RMX24n8H7ToRT0fmtZA",
+      "scope": "This is the affirmative proposition in Conjecture 6.3 for every positive m. The paper’s finite verification through m = 5 is background. The signed hull, odd sizes and induced orders belong to other statements.",
+      "source_statement": "ArXiv:2212.04932v1, §6, page 36, Conjecture 6.3 asserts that the ordinary Wachs window hull c(W(S_{2m})) is simple for every positive integer m."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its definitions use permutations, integer absolute value, real convex hull and extreme points, convex extreme faces, affine direction finrank, and extended natural cardinality.",
+    "domains": "The parameter ranges over positive naturals, the generator labels range over the ordinary symmetric group on 2m letters, and the hull lies in the real functions on Fin (2 * m).",
+    "nonvacuity": "The identity window satisfies the pairing test in every included size. The generating set is finite and nonempty, so its convex hull is a polytope with vertices.",
+    "preparer": "site-publication-cfb5531031842819af7e935c2e50703e482dc6f6",
+    "reviewer": "site-review-nkf9J8ZbhbVNd9dy7WwUdCr6RMX24n8H7ToRT0fmtZA",
+    "source_sha256": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171",
+    "target_digest": "a993bde388d361fcac3387bad8b6abd4f9ad4e49ed287446a1262b9ca231f4ab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Francesco Brenti",
+      "Paolo Sentinelli"
+    ],
+    "locator": "§6, p. 36, Conjecture 6.3. The Wachs permutation condition is given in §2, pp. 4–5.",
+    "path": "README.md",
+    "prior_credit": "Brenti and Sentinelli posed the conjecture in 2022 and reported verifying it for $m\\le 5$. The TrureTuring dossier records Loning’s later all-orders proof (issue #37053), which identifies the ordinary hull with a product of a permutohedron and a cube. The dossier also records a Lean replay for the original window hull.",
+    "revision": "cfb5531031842819af7e935c2e50703e482dc6f6",
+    "sha256": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171"
+  },
+  "source_digest": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171",
+  "sources": {
+    "README.md": {
+      "sha256": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Window values are one-based and Fin indices are zero-based. -/\ndef BrentiSentinelliWachs.IsWachs {m : ℕ} (σ : Equiv.Perm (Fin (2 * m))) : Prop :=\n  ∀ j : Fin m,\n    let a : Fin (2 * m) := ⟨2 * j.val, by\n      have hj := j.isLt\n      omega⟩\n    let b : Fin (2 * m) := ⟨2 * j.val + 1, by\n      have hj := j.isLt\n      omega⟩\n    |((σ.symm a).val : ℤ) - ((σ.symm b).val : ℤ)| = 1\n\n/-- The convex hull of the real windows of ordinary Wachs permutations of size 2m. -/\nnoncomputable def BrentiSentinelliWachs.hull (m : ℕ) : Set (Fin (2 * m) → ℝ) :=\n  convexHull ℝ {x | ∃ σ : Equiv.Perm (Fin (2 * m)),\n    BrentiSentinelliWachs.IsWachs (m := m) σ ∧ x = (fun i => ((σ i).val : ℝ) + 1)}\n\n/-- Edges are one-dimensional convex faces, counted as sets of points. -/\ndef BrentiSentinelliWachs.incidentEdges {m : ℕ} (P : Set (Fin (2 * m) → ℝ))\n    (v : Fin (2 * m) → ℝ) : Set (Set (Fin (2 * m) → ℝ)) :=\n  {F | Convex ℝ F ∧ IsExtreme ℝ P F ∧ Module.finrank ℝ (affineSpan ℝ F).direction = 1 ∧ v ∈ F}\n\n/-- Brenti–Sentinelli, arXiv:2212.04932v1, Conjecture 6.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m →\n    let P := BrentiSentinelliWachs.hull m\n    ∀ v ∈ Set.extremePoints ℝ P,\n      (BrentiSentinelliWachs.incidentEdges (m := m) P v).encard =\n        (Module.finrank ℝ (affineSpan ℝ P).direction : ℕ∞)\n",
+    "state": "preparing",
+    "target_digest": "a993bde388d361fcac3387bad8b6abd4f9ad4e49ed287446a1262b9ca231f4ab"
+  },
+  "target_id": "proposition"
+}
