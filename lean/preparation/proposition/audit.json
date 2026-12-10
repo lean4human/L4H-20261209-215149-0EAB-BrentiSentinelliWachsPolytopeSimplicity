@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 1 there is a single pair on two labels and both permutations are included. The premise excludes zero.",
+      "clause": "positive-orders",
+      "conclusion": "Each permitted m receives its own ordinary Wachs hull and the degree equality is required throughout that hull.",
+      "definitions": "The preliminary notation uses P for positive integers. Fin (2 * m) has the same label count as the paper’s set [2m].",
+      "dependencies": "This restriction uses natural-number positivity and multiplication, with the finite coordinate type supplied by Mathlib.",
+      "hypotheses": "Positivity of m is the sole size hypothesis. The even order is built into 2m in the window and permutation types.",
+      "nonvacuity": "There is a permitted value m = 1, and the identity window exists and satisfies the test for every positive m.",
+      "quantifiers": "The paper takes each positive integer m, and the target quantifies over every natural m with the premise 0 < m.",
+      "scope_and_credit": "The unrestricted even-size quantifier is that of Brenti and Sentinelli’s Conjecture 6.3 on page 36 of arXiv v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final pair uses the labels 2m−1 and 2m. Its odd member is checked by the paper and both zero-based labels are in Fin (2 * m).",
+      "clause": "ordinary-wachs-pairs",
+      "conclusion": "The integer absolute value of the difference of σ.symm at the two zero-based labels is one, giving exactly the Wachs membership test.",
+      "definitions": "For n = 2m, each odd label 2k−1 has partner 2k. Even labels among the paper’s checked indices repeat the same absolute-difference tests.",
+      "dependencies": "Equiv.Perm provides an inverse, Fin bounds the labels, and casting their positions to integers gives signed subtraction before taking absolute value.",
+      "hypotheses": "The inverse positions of paired labels are distinct because σ is a bijection. The paper’s absolute difference at most one therefore equals one.",
+      "nonvacuity": "The identity sends the paired inputs to consecutive positions in every eligible size. Both orientations of a pair have absolute gap one.",
+      "quantifiers": "Lean checks every j in Fin m, corresponding to the paper’s pairs (2k−1, 2k) for k = 1 through m.",
+      "scope_and_credit": "The pairing and ordinary Wachs membership come from §2, pages 4–5, of Brenti and Sentinelli’s preprint, where the Wachs definition is credited to reference [4].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last coordinate corresponds to input 2m, and the largest allowed window value is 2m. For m = 1 the generators are (1,2) and (2,1).",
+      "clause": "window-convex-hull",
+      "conclusion": "The real convex hull of these window vectors is precisely the hull denoted c(W(S_{2m})) in the conjecture.",
+      "definitions": "The manuscript’s ordered real tuple is represented by the function i ↦ ((σ i).val : ℝ) + 1, using one-based values.",
+      "dependencies": "This clause uses the IsWachs predicate, coordinatewise conversion of Fin values to reals, and the Mathlib real convex hull.",
+      "hypotheses": "A generator witnesses a full permutation σ of the label set and satisfies IsWachs. Convex hull formation adds the real convex combinations.",
+      "nonvacuity": "The identity supplies a window, and the finite domain has finitely many permutations, so the resulting polytope is nonempty and finitely generated.",
+      "quantifiers": "For each m the generating set contains exactly the windows obtained from some ordinary Wachs permutation of Fin (2 * m).",
+      "scope_and_credit": "The original page 36 identifies the ordinary hull in real coordinates. The coordinate conversion gives the same generators in the Lean representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single-point faces have affine dimension zero. A one-dimensional hull itself is a face and supplies the edge of the segment at m = 1.",
+      "clause": "vertices-and-edges",
+      "conclusion": "The set incidentEdges associates to each extreme point exactly the one-dimensional faces incident to that point.",
+      "definitions": "A convex extreme subset is a face of the polytope. The finrank of its affine direction equals one exactly for an edge.",
+      "dependencies": "The clause uses Mathlib Set.extremePoints, Convex, IsExtreme and the finrank of the direction of affineSpan.",
+      "hypotheses": "A counted set F is convex, satisfies IsExtreme in the hull, has affine dimension one, and contains the vertex v.",
+      "nonvacuity": "A finite nonempty polytope has at least one extreme point. In the first size the full segment is incident to each endpoint.",
+      "quantifiers": "The target ranges over every extreme point of the hull and collects all convex extreme subsets of the hull containing that point.",
+      "scope_and_credit": "The face and vertex requirements spell out the standard polytope definition used to interpret simplicity in Conjecture 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the hull is a segment with affine dimension one, and each of its two endpoints is incident to its one edge.",
+      "clause": "simplicity",
+      "conclusion": "The count of incident one-dimensional faces equals the affine dimension, which is the positive simplicity assertion of the source.",
+      "definitions": "The extended natural cardinality counts the incident faces as sets of points, and the affine direction finrank is the intrinsic dimension.",
+      "dependencies": "The equality uses set encard and the finite real-module rank of the hull’s affine direction cast to extended naturals.",
+      "hypotheses": "The point is an extreme point of the ordinary Wachs window hull with 2m coordinates, subject to the stated positivity of m.",
+      "nonvacuity": "The generating set has an identity window and contains finitely many points, so the universal vertex condition concerns an actual nonempty polytope.",
+      "quantifiers": "The degree equality is universal over every positive m and over every extreme point of its corresponding hull.",
+      "scope_and_credit": "The conclusion is Brenti and Sentinelli’s conjecture on page 36. The later all-orders proof is credited to Loning in the TrureTuring dossier.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c87e44237fde5cfe89943e9c1bdfee08d2bb5cc08ebb4fb7ec5247c131abbd0",
+  "repository": "lean4human/L4H-20261209-215149-0EAB-BrentiSentinelliWachsPolytopeSimplicity",
+  "reviewer_operation": "site-review-nkf9J8ZbhbVNd9dy7WwUdCr6RMX24n8H7ToRT0fmtZA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Conjecture 6.3 on page 36 is fully represented by the positive size quantifier, the ordinary Wachs membership condition from pages 4–5, the one-line real window hull, the definitions of vertices and incident edges, and the equality of vertex degree with intrinsic dimension. The five anchored clauses cover these obligations in the frozen manuscript and Lean target. The paper reports verification through m = 5 and states the conjecture for all positive m.",
+  "source_digest": "046c6cdf74cae24afafb182ec54f70024e9bf1184e3c139d82c1f074ad919171",
+  "target_id": "proposition"
+}
